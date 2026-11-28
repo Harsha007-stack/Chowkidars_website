@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardTrack AI - Database Setup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 800px;
+      width: 100%;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+    .steps {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .step {
+      display: flex;
+      gap: 15px;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+    }
+    .step-number {
+      background: #667eea;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: bold;
+    }
+    .step-content h3 {
+      color: #333;
+      margin-bottom: 5px;
+    }
+    .step-content p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .sql-container {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+    .sql-code {
+      color: #d4d4d4;
+      font-family: "Monaco", "Menlo", "Consolas", monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .btn-secondary:hover {
+      background: #d0d0d0;
+    }
+    .success {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      display: none;
+    }
+    .success.show {
+      display: block;
+    }
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    .info-box strong {
+      color: #0066cc;
+    }
+    .info-box p {
+      color: #333;
+      margin: 5px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 GuardTrack AI - Database Setup</h1>
+    <p class="subtitle">Complete the database migration in 2 minutes</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Open Supabase SQL Editor</h3>
+          <p>Go to: <strong>https://supabase.com/dashboard/project/YOUR-PROJECT-ID/sql/new</strong></p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Copy the SQL below</h3>
+          <p>Click the "Copy SQL" button below to copy all migrations to clipboard</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Paste & Run</h3>
+          <p>Paste into the SQL editor and click "Run" to apply all changes</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>✨ What this migration includes:</strong>
+      <p>✓ EDLI (Employee Deposit Linked Insurance) - 1% deduction</p>
+      <p>✓ Employee details: EPF UAN, ESI number, bank information</p>
+      <p>✓ Complete payroll configuration columns</p>
+      <p>✓ All shift timing information</p>
+    </div>
+
+    <div class="sql-container">
+      <pre class="sql-code" id="sqlCode">-- ============================================================================
+-- GuardTrack AI - Database Schema Migration
+-- ============================================================================
+-- Add employee details columns (for statutory compliance)
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS epf_uan text;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS esi_number text;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS bank_name text;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS bank_ifsc text;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS bank_account_number text;
+
+-- Add shift times
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS shift_start time;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS shift_end time;
+
+-- Add earnings structure
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS basic_percent numeric DEFAULT 50;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS da_percent numeric DEFAULT 0;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS da_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS hra_percent numeric DEFAULT 40;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS hra_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS lta_percent numeric DEFAULT 0;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS lta_enabled boolean DEFAULT false;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS special_allowance_percent numeric DEFAULT 0;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS special_allowance_enabled boolean DEFAULT false;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS bonus_percent numeric DEFAULT 0;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS bonus_enabled boolean DEFAULT false;
+
+-- Add employee deductions
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS epf_percent numeric DEFAULT 12;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS epf_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS esi_percent numeric DEFAULT 0.75;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS esi_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS edli_percent numeric DEFAULT 1;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS edli_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS pt_amount numeric DEFAULT 200;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS pt_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS other_deduction numeric DEFAULT 0;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS other_deduction_enabled boolean DEFAULT false;
+
+-- Add employer contributions (display only)
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS employer_epf_percent numeric DEFAULT 3.67;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS employer_epf_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS employer_eps_percent numeric DEFAULT 8.33;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS employer_eps_enabled boolean DEFAULT true;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS employer_esi_percent numeric DEFAULT 3.25;
+ALTER TABLE public.guards ADD COLUMN IF NOT EXISTS employer_esi_enabled boolean DEFAULT true;
+
+-- ============================================================================
+-- All columns added! Your database is now ready for the new features.
+-- ============================================================================</pre>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-primary" onclick="copySql()">📋 Copy SQL to Clipboard</button>
+      <button class="btn-secondary" onclick="openSupabase()">🔗 Open Supabase</button>
+    </div>
+
+    <div class="success" id="successMsg">✅ SQL copied to clipboard! Now paste it in Supabase SQL Editor and click Run.</div>
+  </div>
+
+  <script>
+    function copySql() {
+      const sql = document.getElementById("sqlCode").textContent;
+      navigator.clipboard.writeText(sql).then(() => {
+        const msg = document.getElementById("successMsg");
+        msg.classList.add("show");
+        setTimeout(() => msg.classList.remove("show"), 3000);
+      });
+    }
+
+    function openSupabase() {
+      window.open("https://supabase.com/dashboard", "_blank");
+    }
+  </script>
+</body>
+</html>
