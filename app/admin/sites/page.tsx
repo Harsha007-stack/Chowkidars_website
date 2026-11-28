@@ -20,7 +20,8 @@ export default async function SitesPage() {
     .select("id, site_name, address, qr_code_value, created_at, client_name, client_gstin, rate_per_guard, ot_rate, cgst_percent, sgst_percent, igst_percent, apply_gst, weekly_off_choice, weekly_off_days, company_id, reverse_charges, is_out_of_state, add_header, account_type")
     .order("created_at", { ascending: false })
 
-  async function handleCreateSite(formData: FormData) {
+  async function handleCreateSite(formData: FormData): Promise<void> {
+    "use server"
     await createSite(formData)
   }
 
